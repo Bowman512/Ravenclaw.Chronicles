@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ravenclaw Chronicles</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel, Cormorant Garamond, Caveat, Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        garamond: ['Cormorant Garamond', 'serif'],
+                        caveat: ['Caveat', 'cursive'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Theme Variables & Default (Classic Book: Midnight Blue & Bronze) */
+        :root {
+            --bg-deep: #060a1b;
+            --bg-accent: #0f1c47;
+            --cover-bg: #0c1738;
+            --cover-dark: #070e24;
+            --metal-primary: #c59b27;
+            --metal-secondary: #8c6614;
+            --metal-glow: rgba(197, 155, 39, 0.35);
+            --page-bg: #f4ecd8;
+            --page-bg-edge: #dfd0ad;
+            --page-ink: #1e2433;
+            --page-ink-muted: #5a5243;
+            --page-border: rgba(148, 107, 45, 0.35);
+            --ribbon-color: #1d3c8a;
+            --ribbon-trim: #c59b27;
+            --font-body: 'Cormorant Garamond', serif;
+            --texture-opacity: 0.45;
+            --book-rx: 8deg;
+            --book-ry: 0deg;
+            --book-rz: 0deg;
+            --book-scale: 1;
+        }
+
+        /* Movie Theme: Navy & Silver */
+        [data-theme="silver"] {
+            --bg-deep: #050914;
+            --bg-accent: #10224d;
+            --cover-bg: #0d1d42;
+            --cover-dark: #071026;
+            --metal-primary: #cbd2de;
+            --metal-secondary: #8490a3;
+            --metal-glow: rgba(203, 210, 222, 0.3);
+            --page-bg: #f2f4f8;
+            --page-bg-edge: #d8dfeb;
+            --page-ink: #161d2e;
+            --page-ink-muted: #4b556b;
+            --page-border: rgba(132, 144, 163, 0.4);
+            --ribbon-color: #162e6b;
+            --ribbon-trim: #cbd2de;
+        }
+
+        /* Midnight Starlight Dark Parchment */
+        [data-theme="midnight"] {
+            --bg-deep: #030611;
+            --bg-accent: #0b1430;
+            --cover-bg: #080f26;
+            --cover-dark: #040814;
+            --metal-primary: #d9b543;
+            --metal-secondary: #8a7022;
+            --metal-glow: rgba(217, 181, 67, 0.25);
+            --page-bg: #121a38;
+            --page-bg-edge: #0a1024;
+            --page-ink: #eae3d2;
+            --page-ink-muted: #98a4c7;
+            --page-border: rgba(217, 181, 67, 0.28);
+            --ribbon-color: #7c2323;
+            --ribbon-trim: #d9b543;
+        }
+
+        /* Paper Texture Overrides */
+        [data-paper="aged"] {
+            --texture-opacity: 0.55;
+        }
+        [data-paper="vellum"] {
+            --texture-opacity: 0.15;
+        }
+        [data-paper="starlight"] {
+            --page-bg: #121a38;
+            --page-bg-edge: #0a1024;
+            --page-ink: #eae3d2;
+            --page-ink-muted: #98a4c7;
+            --page-border: rgba(217, 181, 67, 0.28);
+            --texture-opacity: 0.35;
+        }
+
+        /* Font Overrides */
+        [data-font="serif"] { --font-body: 'Cormorant Garamond', serif; }
+        [data-font="calligraphy"] { --font-body: 'Caveat', cursive; }
+        [data-font="sans"] { --font-body: 'Inter', sans-serif; }
+
+        body {
+            background-color: var(--bg-deep);
+            background-image: 
+                radial-gradient(circle at 50% 35%, var(--bg-accent) 0%, transparent 65%),
+                radial-gradient(circle at 15% 85%, rgba(12, 24, 64, 0.6) 0%, transparent 50%);
+            color: var(--page-ink);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background-color 0.4s ease;
+        }
+
+        /* Twinkling Starfield */
+        .starfield {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image: 
+                radial-gradient(1.5px 1.5px at 15% 25%, rgba(255,255,255,0.75) 50%, transparent 100%),
+                radial-gradient(1px 1px at 35% 65%, rgba(255,255,255,0.5) 50%, transparent 100%),
+                radial-gradient(2px 2px at 75% 18%, var(--metal-primary) 50%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 85% 75%, rgba(255,255,255,0.6) 50%, transparent 100%),
+                radial-gradient(1px 1px at 55% 40%, rgba(255,255,255,0.4) 50%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 12% 82%, var(--metal-primary) 50%, transparent 100%);
+            background-size: 520px 520px;
+            opacity: 0.75;
+            transition: opacity 0.4s ease;
+        }
+
+        /* =========================================================
+           3D PERSPECTIVE BOOK ENGINE
+           ========================================================= */
+        .book-stage {
+            perspective: 2400px;
+            perspective-origin: 50% 45%;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 0 2rem;
+        }
+
+        /* The 3D Book Assembly */
+        .book-3d {
+            position: relative;
+            width: 460px;
+            max-width: 92vw;
+            height: 620px;
+            transform-style: preserve-3d;
+            transition: transform 0.85s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transform: 
+                translateX(var(--book-shift-x, 0px))
+                scale(var(--book-scale))
+                rotateX(var(--book-rx))
+                rotateY(var(--book-ry))
+                rotateZ(var(--book-rz));
+        }
+
+        /* When book is opened on desktop, shift right so spine centers on screen */
+        @media (min-width: 1024px) {
+            .book-3d.is-open {
+                --book-shift-x: 230px;
+            }
+        }
+
+        /* 3D Desk Tilt Angle Mode */
+        .book-3d.desk-angle {
+            --book-rx: 24deg;
+            --book-ry: -14deg;
+            --book-rz: 2deg;
+            --book-scale: 0.94;
+        }
+        .book-3d.is-open.desk-angle {
+            --book-rx: 20deg;
+            --book-ry: -6deg;
+            --book-rz: 1deg;
+            --book-scale: 0.93;
+        }
+
+        /* Back Hardcover Board */
+        .book-back-board {
+            position: absolute;
+            inset: -12px -14px -12px -6px;
+            background: linear-gradient(145deg, var(--cover-bg), var(--cover-dark));
+            border: 2px solid var(--metal-secondary);
+            border-radius: 4px 14px 14px 4px;
+            transform: translateZ(-26px);
+            box-shadow: 
+                0 35px 65px rgba(0, 0, 0, 0.85),
+                0 12px 24px rgba(0, 0, 0, 0.7),
+                inset 0 0 25px rgba(0, 0, 0, 0.8);
+            transform-style: preserve-3d;
+        }
+
+        /* 3D Stacked Paper Page Edges (Right, Top, Bottom thickness) */
+        .page-stack-right {
+            position: absolute;
+            top: 2px;
+            bottom: 2px;
+            right: -3px;
+            width: 24px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--page-bg) 0px,
+                var(--page-bg) 1.5px,
+                var(--page-bg-edge) 1.5px,
+                var(--page-bg-edge) 3px
+            );
+            border-top: 1px solid var(--metal-secondary);
+            border-bottom: 1px solid var(--metal-secondary);
+            transform-origin: right center;
+            transform: rotateY(90deg) translateZ(0px);
+            box-shadow: inset 0 0 8px rgba(0,0,0,0.25);
+        }
+
+        .page-stack-bottom {
+            position: absolute;
+            left: 2px;
+            right: 2px;
+            bottom: -2px;
+            height: 24px;
+            background: repeating-linear-gradient(
+                0deg,
+                var(--page-bg) 0px,
+                var(--page-bg) 1.5px,
+                var(--page-bg-edge) 1.5px,
+                var(--page-bg-edge) 3px
+            );
+            transform-origin: bottom center;
+            transform: rotateX(-90deg);
+            box-shadow: inset 0 0 8px rgba(0,0,0,0.25);
+        }
+
+        /* 3D Leather Ribbed Spine on Left Edge */
+        .book-spine-3d {
+            position: absolute;
+            top: -12px;
+            bottom: -12px;
+            left: -6px;
+            width: 30px;
+            background: linear-gradient(90deg, var(--cover-dark), var(--cover-bg) 45%, var(--cover-dark));
+            border-top: 2px solid var(--metal-secondary);
+            border-bottom: 2px solid var(--metal-secondary);
+            transform-origin: left center;
+            transform: rotateY(-90deg);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            align-items: center;
+            padding: 24px 0;
+            box-shadow: inset 0 0 12px rgba(0,0,0,0.85);
+        }
+
+        .spine-rib {
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(0,0,0,0.6));
+            border-top: 1px solid var(--metal-primary);
+            border-bottom: 1px solid var(--metal-secondary);
+        }
+
+        /* Hanging Silk Ribbon Bookmark */
+        .silk-ribbon {
+            position: absolute;
+            bottom: -44px;
+            right: 68px;
+            width: 24px;
+            height: 58px;
+            background: linear-gradient(90deg, var(--ribbon-color), color-mix(in srgb, var(--ribbon-color) 75%, white), var(--ribbon-color));
+            border-left: 1.5px solid var(--ribbon-trim);
+            border-right: 1.5px solid var(--ribbon-trim);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+            transform: translateZ(-12px) rotateZ(-3deg);
+            transform-origin: top center;
+            transition: transform 0.3s ease, filter 0.3s ease;
+            cursor: pointer;
+            z-index: 5;
+            box-shadow: 0 8px 14px rgba(0,0,0,0.6);
+        }
+        .silk-ribbon:hover {
+            transform: translateZ(-12px) translateY(5px) rotateZ(0deg);
+            filter: brightness(1.15);
+        }
+
+        /* =========================================================
+           DOUBLE-SIDED 3D FLIPPABLE SHEETS (COVER + PAGES)
+           ========================================================= */
+        .sheet-3d {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transform-origin: left center;
+            transform-style: preserve-3d;
+            transition: transform 0.85s cubic-bezier(0.32, 0.08, 0.24, 1);
+            pointer-events: none;
+        }
+
+        .sheet-3d.flipped {
+            transform: rotateY(-180deg);
+        }
+
+        /* Individual Front & Back Faces of a Sheet */
+        .sheet-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 3px 12px 12px 3px;
+            overflow: hidden;
+            pointer-events: auto;
+        }
+
+        .sheet-back {
+            transform: rotateY(180deg);
+            border-radius: 12px 3px 3px 12px;
+        }
+
+        /* Hardcover Front & Inside Endpaper */
+        .cover-sheet {
+            top: -12px;
+            left: -4px;
+            width: calc(100% + 16px);
+            height: calc(100% + 24px);
+            transition: transform 1s cubic-bezier(0.28, 0.05, 0.22, 1);
+        }
+
+        .front-cover-face {
+            background: 
+                radial-gradient(circle at 30% 25%, rgba(255,255,255,0.07) 0%, transparent 60%),
+                linear-gradient(135deg, var(--cover-bg) 0%, var(--cover-dark) 100%);
+            border: 3px solid var(--metal-primary);
+            box-shadow: 
+                inset 14px 0 24px rgba(0,0,0,0.75),
+                inset 0 0 35px rgba(0,0,0,0.65),
+                5px 10px 25px rgba(0,0,0,0.6);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2.25rem 2rem;
+        }
+
+        /* Embossed Gold/Bronze/Silver Foil Frame on Cover */
+        .cover-foil-frame {
+            position: absolute;
+            inset: 14px;
+            border: 1.5px solid var(--metal-primary);
+            border-radius: 8px;
+            pointer-events: none;
+            box-shadow: inset 0 0 12px var(--metal-glow), 0 0 12px var(--metal-glow);
+        }
+        .cover-foil-frame-inner {
+            position: absolute;
+            inset: 20px;
+            border: 1px dashed var(--metal-secondary);
+            border-radius: 6px;
+            pointer-events: none;
+        }
+
+        .foil-emboss {
+            color: var(--metal-primary);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.9), 0 0 18px var(--metal-glow);
+        }
+
+        /* Marbled Endpaper (Inside Front Cover) */
+        .inside-cover-face {
+            background-color: var(--cover-dark);
+            background-image: 
+                radial-gradient(ellipse at 20% 30%, var(--bg-accent) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 70%, var(--bg-accent) 0%, transparent 55%),
+                repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 10px);
+            border: 3px solid var(--metal-secondary);
+            box-shadow: inset -18px 0 30px rgba(0,0,0,0.8);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Parchment Page Faces */
+        .parchment-face {
+            background-color: var(--page-bg);
+            color: var(--page-ink);
+            border: 1px solid var(--page-border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1.5rem 1.75rem;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        /* Realistic Spine Crease & Paper Grain */
+        .sheet-front.parchment-face {
+            box-shadow: inset 18px 0 28px -12px rgba(0, 0, 0, 0.26), inset -2px 0 6px rgba(0,0,0,0.08);
+        }
+        .sheet-back.parchment-face {
+            box-shadow: inset -18px 0 28px -12px rgba(0, 0, 0, 0.26), inset 2px 0 6px rgba(0,0,0,0.08);
+        }
+
+        .parchment-face::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: var(--texture-opacity);
+            background-image: 
+                radial-gradient(ellipse at center, transparent 58%, var(--page-bg-edge) 100%),
+                repeating-linear-gradient(0deg, rgba(130, 110, 75, 0.035) 0px, rgba(130, 110, 75, 0.035) 1px, transparent 1px, transparent 26px);
+        }
+
+        /* Interactive Page Corner Turn Hints */
+        .corner-curl {
+            position: absolute;
+            bottom: 0;
+            width: 38px;
+            height: 38px;
+            cursor: pointer;
+            z-index: 25;
+            transition: all 0.25s ease;
+        }
+        .corner-curl-right {
+            right: 0;
+            background: linear-gradient(135deg, transparent 50%, rgba(0,0,0,0.08) 52%, var(--page-bg-edge) 65%, var(--page-bg) 100%);
+            border-top-left-radius: 8px;
+            box-shadow: -2px -2px 5px rgba(0,0,0,0.12);
+        }
+        .corner-curl-right:hover {
+            width: 48px;
+            height: 48px;
+        }
+        .corner-curl-left {
+            left: 0;
+            background: linear-gradient(225deg, transparent 50%, rgba(0,0,0,0.08) 52%, var(--page-bg-edge) 65%, var(--page-bg) 100%);
+            border-top-right-radius: 8px;
+            box-shadow: 2px -2px 5px rgba(0,0,0,0.12);
+        }
+        .corner-curl-left:hover {
+            width: 48px;
+            height: 48px;
+        }
+
+        /* Dynamic Body Font Application */
+        .chronicle-body-font { font-family: var(--font-body); }
+        [data-font="calligraphy"] .chronicle-body-font { font-size: 1.3rem; line-height: 1.6; }
+        [data-font="serif"] .chronicle-body-font { font-size: 1.15rem; line-height: 1.7; }
+        [data-font="sans"] .chronicle-body-font { font-size: 0.98rem; line-height: 1.65; }
+
+        /* Custom Scrollbar */
+        .parchment-scroll::-webkit-scrollbar { width: 5px; }
+        .parchment-scroll::-webkit-scrollbar-track { background: transparent; }
+        .parchment-scroll::-webkit-scrollbar-thumb { background: var(--metal-secondary); border-radius: 999px; }
+
+        /* Utility Colors */
+        .text-metal { color: var(--metal-primary); }
+        .border-metal { border-color: var(--metal-primary); }
+        .border-page { border-color: var(--page-border); }
+        .text-ink-muted { color: var(--page-ink-muted); }
+
+        [contenteditable="true"]:empty:before {
+            content: attr(data-placeholder);
+            color: var(--page-ink-muted);
+            opacity: 0.6;
+            font-style: italic;
+        }
+
+        /* Mobile Single-Page View Adjustment */
+        @media (max-width: 1023px) {
+            .book-3d {
+                height: 580px;
+                --book-rx: 4deg;
+            }
+            .book-3d.is-open {
+                --book-shift-x: 0px;
+            }
+            /* On narrow screens, when a sheet is flipped past, hide its back face so single-page reading stays centered */
+            .book-3d.mobile-single .sheet-3d.flipped {
+                opacity: 0;
+                pointer-events: none;
+            }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-between p-3 sm:p-5 selection:bg-amber-700 selection:text-white" data-theme="bronze" data-paper="aged" data-font="serif">
+
+    <!-- Celestial Starry Background -->
+    <div id="starfield" class="starfield"></div>
+
+    <!-- Top Header & 3D Tome Controls -->
+    <header class="relative z-30 w-full max-w-6xl flex flex-col md:flex-row items-center justify-between gap-3 mb-2 px-2">
+        <div class="flex items-center gap-3 text-center md:text-left">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center border-2 border-metal bg-slate-950/80 shadow-lg shrink-0">
+                <svg class="w-5 h-5 text-metal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
+                    <line x1="16" y1="8" x2="2" y2="22"></line>
+                    <line x1="17.5" y1="15" x2="9" y2="15"></line>
+                </svg>
+            </div>
+            <div>
+                <h1 id="headerBookTitle" class="font-cinzel text-lg sm:text-xl font-bold tracking-wider text-metal drop-shadow">
+                    The Ravenclaw Chronicles
+                </h1>
+                <p id="headerSubtitle" class="font-garamond italic text-xs sm:text-sm text-slate-300 tracking-wide">
+                    “Wit beyond measure is man’s greatest treasure”
+                </p>
+            </div>
+        </div>
+
+        <!-- 3D Book Controls Toolbar -->
+        <div class="flex flex-wrap items-center justify-center gap-2">
+            <button id="toggleOpenCloseBtn" onclick="toggleBookCover()" class="px-3 py-1.5 rounded-lg bg-amber-900/40 hover:bg-amber-800/60 text-amber-100 border border-metal text-xs font-cinzel tracking-wide flex items-center gap-1.5 shadow transition cursor-pointer">
+                <svg class="w-3.5 h-3.5 text-metal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                <span id="openCloseLabel">Open Tome</span>
+            </button>
+
+            <button id="toggleCameraBtn" onclick="toggleCameraAngle()" class="px-3 py-1.5 rounded-lg bg-slate-900/85 hover:bg-slate-800 text-slate-100 border border-metal/60 text-xs font-cinzel tracking-wide flex items-center gap-1.5 shadow transition cursor-pointer" title="Switch between Reading View and 3D Desk Perspective">
+                <svg class="w-3.5 h-3.5 text-metal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"></path></svg>
+                <span id="cameraAngleLabel">3D Desk Angle</span>
+            </button>
+
+            <button onclick="openCustomizeModal()" class="px-3 py-1.5 rounded-lg bg-slate-900/85 hover:bg-slate-800 text-slate-100 border border-metal/60 text-xs font-cinzel tracking-wide flex items-center gap-1.5 shadow transition cursor-pointer">
+                <svg class="w-3.5 h-3.5 text-metal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                <span>Enchantments</span>
+            </button>
+
+            <button onclick="openArchiveModal()" class="px-3 py-1.5 rounded-lg bg-slate-900/85 hover:bg-slate-800 text-slate-100 border border-metal/60 text-xs font-cinzel tracking-wide flex items-center gap-1.5 shadow transition cursor-pointer">
+                <svg class="w-3.5 h-3.5 text-metal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path></svg>
+                <span>GitHub & Export</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- 3D PHYSICAL HARDCOVER BOOK STAGE           -->
+    <!-- ========================================== -->
+    <main class="book-stage relative z-10 flex-1">
+        <div id="book3D" class="book-3d desk-angle mobile-single">
+            
+            <!-- Back Hardcover & 3D Stacked Paper Thickness -->
+            <div class="book-back-board">
+                <div class="book-spine-3d">
+                    <div class="spine-rib"></div>
+                    <div class="spine-rib"></div>
+                    <div class="spine-rib"></div>
+                    <div class="spine-rib"></div>
+                    <div class="spine-rib"></div>
+                </div>
+                <div class="page-stack-right"></div>
+                <div class="page-stack-bottom"></div>
+                <!-- Hanging Silk Bookmark Ribbon -->
+                <div id="silkRibbon" onclick="jumpToBookmark()" class="silk-ribbon" title="Jump to Ribbon Bookmark"></div>
+            </div>
+
+            <!-- Dynamic 3D Paper Sheets Container (Injected via JS) -->
+            <div id="sheetsContainer" class="absolute inset-0" style="transform-style: preserve-3d;"></div>
+
+            <!-- SHEET 0: 3D Hardcover Front Board & Inside Marbled Endpaper -->
+            <div id="coverSheet" class="sheet-3d cover-sheet" style="z-index: 100;">
+                <!-- FRONT COVER (Click to open tome) -->
+                <div onclick="openBook()" class="sheet-face sheet-front front-cover-face group">
+                    <div class="cover-foil-frame"></div>
+                    <div class="cover-foil-frame-inner"></div>
+
+                    <!-- Top Emblem / Stars -->
+                    <div class="text-center mt-2">
+                        <span class="text-[10px] font-cinzel tracking-[0.35em] uppercase foil-emboss opacity-80">Hogwarts Archive • Tower Edition</span>
+                    </div>
+
+                    <!-- Center Ravenclaw Eagle Crest & Title -->
+                    <div class="flex flex-col items-center text-center px-4 my-auto">
+                        <!-- Ornate Eagle / Diadem / Quill Crest SVG -->
+                        <div class="w-24 h-24 rounded-full border-2 border-metal flex items-center justify-center mb-5 bg-black/30 shadow-inner group-hover:scale-105 transition-transform duration-500">
+                            <svg class="w-14 h-14 foil-emboss" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <!-- Diadem / Crown Arc -->
+                                <path d="M14 26 C20 14, 44 14, 50 26" stroke-linecap="round"/>
+                                <polygon points="32,10 35,17 32,22 29,17" fill="currentColor" opacity="0.85"/>
+                                <!-- Outstretched Eagle Wings -->
+                                <path d="M8 34 C16 26, 25 28, 32 34 C39 28, 48 26, 56 34 C48 38, 40 38, 32 43 C24 38, 16 38, 8 34 Z" fill="currentColor" fill-opacity="0.18"/>
+                                <!-- Central Quill & Star -->
+                                <path d="M32 22 L32 52" stroke-linecap="round"/>
+                                <path d="M26 44 L32 52 L38 44" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="20" cy="20" r="1.2" fill="currentColor"/>
+                                <circle cx="44" cy="20" r="1.2" fill="currentColor"/>
+                            </svg>
+                        </div>
+
+                        <h2 id="coverTitleText" class="font-cinzel text-2xl sm:text-3xl font-extrabold tracking-wider uppercase foil-emboss leading-snug mb-3">
+                            The Ravenclaw Chronicles
+                        </h2>
+
+                        <div class="w-28 h-[1px] bg-gradient-to-r from-transparent via-amber-400 to-transparent mb-3 opacity-80"></div>
+
+                        <p id="coverSubtitleText" class="font-garamond italic text-sm sm:text-base foil-emboss opacity-90 max-w-xs">
+                            “Wit beyond measure is man’s greatest treasure”
+                        </p>
+                    </div>
+
+                    <!-- Bottom Scribe Attribution & Open Prompt -->
+                    <div class="text-center mb-1">
+                        <p class="font-cinzel text-xs tracking-[0.2em] uppercase foil-emboss opacity-85 mb-2">
+                            Inscribed by <span id="coverScribeText" class="font-bold">Rowena’s Heir</span>
+                        </p>
+                        <span class="inline-block px-3 py-1 rounded-full border border-metal/50 text-[10px] font-cinzel tracking-widest uppercase foil-emboss group-hover:bg-amber-500/15 transition">
+                            Click Cover to Unseal
+                        </span>
+                    </div>
+                </div>
+
+                <!-- INSIDE FRONT COVER (Marbled Endpaper + Ex Libris Bookplate) -->
+                <div class="sheet-face sheet-back inside-cover-face">
+                    <div class="w-full max-w-[300px] p-6 rounded-xl border-2 border-metal bg-[#f4ecd8] text-[#1e2433] shadow-2xl text-center relative">
+                        <div class="border border-amber-800/30 p-4 rounded-lg">
+                            <span class="block text-[10px] font-cinzel tracking-[0.3em] uppercase text-amber-900/70 mb-1">Ex Libris</span>
+                            <h3 class="font-cinzel text-lg font-bold tracking-wider text-slate-900 mb-2">From the Library of</h3>
+                            <p id="exLibrisName" class="font-caveat text-2xl font-bold text-amber-900 border-b border-amber-900/30 pb-1 mb-3">
+                                Rowena’s Heir
+                            </p>
+                            <p class="font-garamond italic text-xs text-slate-700 leading-relaxed mb-4">
+                                “Let wisdom guide the quill, and curiosity illuminate every shadowed page.”
+                            </p>
+                            <button onclick="closeBook()" class="px-3 py-1 rounded border border-amber-900/40 text-[11px] font-cinzel text-amber-950 hover:bg-amber-900/10 transition cursor-pointer">
+                                Close Hardcover
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Bottom Quick Navigation Bar -->
+    <footer class="relative z-30 w-full max-w-4xl flex flex-wrap items-center justify-between gap-2 px-4 py-2 rounded-xl bg-slate-950/75 border border-metal/40 text-xs font-cinzel text-slate-300 backdrop-blur-sm">
+        <div class="flex items-center gap-2">
+            <button onclick="flipBackward()" id="navPrevBtn" class="px-2.5 py-1 rounded hover:bg-white/10 disabled:opacity-30 transition cursor-pointer">
+                ← Prev Page
+            </button>
+            <span class="text-slate-600">|</span>
+            <button onclick="jumpToIndex()" class="px-2.5 py-1 rounded hover:bg-white/10 text-metal transition cursor-pointer">
+                Index
+            </button>
+            <span class="text-slate-600">|</span>
+            <button onclick="flipForward()" id="navNextBtn" class="px-2.5 py-1 rounded hover:bg-white/10 disabled:opacity-30 transition cursor-pointer">
+                Next Page →
+            </button>
+        </div>
+
+        <div id="spreadStatusText" class="text-[11px] tracking-widest text-amber-200/80">
+            Closed Cover
+        </div>
+
+        <div class="flex items-center gap-2">
+            <button onclick="toggleBookmarkCurrent()" id="bookmarkBtn" class="px-2.5 py-1 rounded border border-metal/40 hover:bg-amber-900/30 text-amber-200 transition cursor-pointer" title="Place Silk Ribbon Bookmark Here">
+                🔖 Ribbon
+            </button>
+            <button onclick="createNewEntry()" class="px-2.5 py-1 rounded bg-amber-800/70 hover:bg-amber-700 text-amber-50 font-bold transition cursor-pointer">
+                + Inscribe
+            </button>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- MODAL 1: ENCHANTMENTS & CUSTOMIZATION      -->
+    <!-- ========================================== -->
+    <div id="customizeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="w-full max-w-lg rounded-2xl bg-slate-950 border-2 border-metal text-slate-100 p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                <h3 class="font-cinzel text-lg font-bold text-metal tracking-wider">Enchantments & Tome Craft</h3>
+                <button onclick="closeCustomizeModal()" class="text-slate-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
+            </div>
+
+            <div class="space-y-4 text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-cinzel text-slate-400 mb-1">Embossed Cover Title</label>
+                        <input type="text" id="cfgBookTitle" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 focus:border-metal focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-cinzel text-slate-400 mb-1">Scribe / Ex Libris Name</label>
+                        <input type="text" id="cfgScribeName" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 focus:border-metal focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-cinzel text-slate-400 mb-1">Cover Motto / Subtitle</label>
+                    <input type="text" id="cfgSubtitle" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 focus:border-metal focus:outline-none">
+                </div>
+
+                <!-- Binding Palette -->
+                <div>
+                    <label class="block text-xs font-cinzel text-slate-400 mb-1.5">Leather Binding & Foil Palette</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="setTheme('bronze')" id="themeBtn-bronze" class="theme-btn p-2.5 rounded-xl border border-slate-700 bg-slate-900/90 text-left hover:border-amber-500 transition cursor-pointer">
+                            <div class="flex items-center gap-1.5 mb-1">
+                                <span class="w-3 h-3 rounded-full bg-[#0c1738] border border-amber-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-[#c59b27]"></span>
+                            </div>
+                            <span class="block text-xs font-cinzel font-semibold">Book Bronze</span>
+                        </button>
+                        <button type="button" onclick="setTheme('silver')" id="themeBtn-silver" class="theme-btn p-2.5 rounded-xl border border-slate-700 bg-slate-900/90 text-left hover:border-slate-300 transition cursor-pointer">
+                            <div class="flex items-center gap-1.5 mb-1">
+                                <span class="w-3 h-3 rounded-full bg-[#0d1d42] border border-slate-300"></span>
+                                <span class="w-3 h-3 rounded-full bg-[#cbd2de]"></span>
+                            </div>
+                            <span class="block text-xs font-cinzel font-semibold">Movie Silver</span>
+                        </button>
+                        <button type="button" onclick="setTheme('midnight')" id="themeBtn-midnight" class="theme-btn p-2.5 rounded-xl border border-slate-700 bg-slate-900/90 text-left hover:border-yellow-500 transition cursor-pointer">
+                            <div class="flex items-center gap-1.5 mb-1">
+                                <span class="w-3 h-3 rounded-full bg-[#080f26] border border-yellow-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-[#d9b543]"></span>
+                            </div>
+                            <span class="block text-xs font-cinzel font-semibold">Midnight Gold</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Paper Texture -->
+                <div>
+                    <label class="block text-xs font-cinzel text-slate-400 mb-1.5">Parchment Stock</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="setPaper('aged')" id="paperBtn-aged" class="paper-btn py-2 px-2 rounded-lg border border-slate-700 bg-slate-900 text-xs font-cinzel cursor-pointer">Aged Parchment</button>
+                        <button type="button" onclick="setPaper('vellum')" id="paperBtn-vellum" class="paper-btn py-2 px-2 rounded-lg border border-slate-700 bg-slate-900 text-xs font-cinzel cursor-pointer">Cream Vellum</button>
+                        <button type="button" onclick="setPaper('starlight')" id="paperBtn-starlight" class="paper-btn py-2 px-2 rounded-lg border border-slate-700 bg-slate-900 text-xs font-cinzel cursor-pointer">Night Parchment</button>
+                    </div>
+                </div>
+
+                <!-- Typography Selector -->
+                <div>
+                    <label class="block text-xs font-cinzel text-slate-400 mb-1.5">Quill Script Style</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="setFont('serif')" id="fontBtn-serif" class="font-btn py-2 px-3 rounded-lg border border-slate-700 bg-slate-900 font-garamond text-base cursor-pointer">Classic Serif</button>
+                        <button type="button" onclick="setFont('calligraphy')" id="fontBtn-calligraphy" class="font-btn py-2 px-3 rounded-lg border border-slate-700 bg-slate-900 font-caveat text-lg cursor-pointer">Handwritten</button>
+                        <button type="button" onclick="setFont('sans')" id="fontBtn-sans" class="font-btn py-2 px-3 rounded-lg border border-slate-700 bg-slate-900 font-sans text-xs cursor-pointer">Clean Scholar</button>
+                    </div>
+                </div>
+
+                <!-- Sound & Starfield Toggles -->
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                    <label class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer">
+                        <span class="text-xs font-cinzel text-slate-300">Page Flip Sound</span>
+                        <input type="checkbox" id="cfgPageSound" class="w-4 h-4 accent-amber-600 rounded">
+                    </label>
+                    <label class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer">
+                        <span class="text-xs font-cinzel text-slate-300">Starlight Sky</span>
+                        <input type="checkbox" id="cfgShowStars" onchange="toggleStars(this.checked)" class="w-4 h-4 accent-amber-600 rounded">
+                    </label>
+                </div>
+            </div>
+
+            <div class="mt-6 flex justify-end gap-2">
+                <button onclick="saveCustomizations()" class="px-5 py-2 rounded-lg bg-amber-700 hover:bg-amber-600 text-white font-cinzel text-xs font-bold tracking-wider shadow cursor-pointer">Seal Enchantments</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 2: GITHUB PAGES & ARCHIVE EXPORT     -->
+    <!-- ========================================== -->
+    <div id="archiveModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="w-full max-w-lg rounded-2xl bg-slate-950 border-2 border-metal text-slate-100 p-6 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                <h3 class="font-cinzel text-lg font-bold text-metal tracking-wider">GitHub Pages & Scroll Archive</h3>
+                <button onclick="closeArchiveModal()" class="text-slate-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                Your chronicles automatically save to your browser. To publish your 3D book with all notes and custom bindings permanently onto <strong>GitHub Pages</strong>, download the baked <code class="text-amber-400">index.html</code> below and upload it to your GitHub repository.
+            </p>
+
+            <div class="space-y-3">
+                <button onclick="exportStandaloneHTML()" class="w-full p-3.5 rounded-xl bg-gradient-to-r from-amber-800/80 to-amber-900/80 hover:from-amber-700 hover:to-amber-800 border border-metal text-left flex items-center justify-between transition cursor-pointer">
+                    <div>
+                        <div class="font-cinzel font-bold text-sm text-amber-100">Download Baked index.html (GitHub Ready)</div>
+                        <div class="text-xs text-amber-200/80">Embeds all current notes, ribbon bookmark & 3D theme into one file.</div>
+                    </div>
+                    <svg class="w-5 h-5 text-amber-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                </button>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="exportJSON()" class="p-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-left transition cursor-pointer">
+                        <div class="font-cinzel font-semibold text-xs text-metal">Export JSON Backup</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">Save raw chronicle data</div>
+                    </button>
+
+                    <label class="p-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-left transition cursor-pointer block">
+                        <div class="font-cinzel font-semibold text-xs text-metal">Import JSON Backup</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">Restore from a .json file</div>
+                        <input type="file" accept=".json" onchange="importJSON(event)" class="hidden">
+                    </label>
+                </div>
+            </div>
+
+            <div class="mt-5 pt-3 border-t border-slate-800 flex justify-between items-center">
+                <button onclick="resetToDefaults()" class="text-xs text-red-400 hover:underline cursor-pointer">Reset to Sample Chronicles</button>
+                <button onclick="closeArchiveModal()" class="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-cinzel cursor-pointer">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="w-full max-w-sm rounded-2xl bg-slate-950 border border-metal text-slate-100 p-5 shadow-2xl text-center">
+            <h4 id="confirmTitle" class="font-cinzel text-base font-bold text-metal mb-2">Confirm Action</h4>
+            <p id="confirmMessage" class="text-xs sm:text-sm text-slate-300 mb-5">Are you sure?</p>
+            <div class="flex justify-center gap-3">
+                <button onclick="closeConfirmModal()" class="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-cinzel cursor-pointer">Cancel</button>
+                <button id="confirmActionBtn" class="px-4 py-1.5 rounded-lg bg-red-800 hover:bg-red-700 text-white text-xs font-cinzel font-bold cursor-pointer">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastBanner" class="fixed bottom-14 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 px-4 py-2.5 rounded-xl bg-slate-950 border border-metal text-amber-100 text-xs font-cinzel shadow-xl flex items-center gap-2 pointer-events-none">
+        <span class="text-metal">✦</span>
+        <span id="toastText">Chronicle sealed.</span>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- EMBEDDED DATA & 3D BOOK ENGINE SCRIPT      -->
+    <!-- ========================================== -->
+    <script id="baked-chronicles-data" type="application/json">
+    {
+        "settings": {
+            "bookTitle": "The Ravenclaw Chronicles",
+            "subtitle": "“Wit beyond measure is man’s greatest treasure”",
+            "scribeName": "Rowena’s Heir",
+            "theme": "bronze",
+            "paper": "aged",
+            "font": "serif",
+            "showStars": true,
+            "pageSound": true,
+            "deskAngle": true,
+            "bookmarkedEntryId": "folio-2"
+        },
+        "entries": [
+            {
+                "id": "folio-1",
+                "title": "Observations from the Astronomy Tower",
+                "category": "Astronomy",
+                "date": "Midnight, Waning Gibbous",
+                "content": "The night air atop the highest turret remains crisp and extraordinarily clear. Tonight, Jupiter aligns closely with the Pleiades, casting a faint silver-blue shimmer across the Black Lake below.<br><br><div style='text-align:center; opacity:0.75;'>✦ Celestial Notes ✦</div><br>When charting retrograde motion, standard brass astrolabes tend to drift by half a degree unless calibrated against Polaris first. Future nocturnal sessions should include fresh parchment diagrams of the Draco constellation before the winter mists roll in."
+            },
+            {
+                "id": "folio-2",
+                "title": "On the Nature of Riddles & Wit",
+                "category": "Lore & Riddles",
+                "date": "Third Week of Term",
+                "content": "Unlike other common rooms guarded by static passwords, the bronze eagle knocker demands active contemplation. A password can be stolen or overheard; a riddle requires true understanding.<br><br><i>“What can be broken without ever being held, and sharpened without ever touching stone?”</i><br><br>Answer pondered at the threshold: Silence, or perhaps the mind itself. True wisdom lies not in memorizing every tome in the library, but in knowing how to question what is written."
+            },
+            {
+                "id": "folio-3",
+                "title": "Catalogue of Quiet Enchantments",
+                "category": "Charms",
+                "date": "Autumn Archive",
+                "content": "A personal index of subtle spells most useful for late-night study in the circular common room:<br><br>• <b>Lumos Solem (Filtered)</b> — Best cast into a glass orb to illuminate parchment without waking nearby scholars.<br>• <b>Quietus & Muffliato</b> — Essential when debating Arithmancy proofs past curfew.<br>• <b>Scourgify (Ink Variant)</b> — Removes accidental quill blots from vellum without fading iron-gall script."
+            }
+        ]
+    }
+    </script>
+
+    <script>
+        const STORAGE_KEY = 'ravenclaw_chronicles_3d_v1';
+
+        /* 
+         * 3D Book Sheet Architecture:
+         * - coverSheet (flipped = book is open)
+         * - Sheet 1 (Index Sheet):
+         *      Front (Right page when cover first opens): Table of Contents / Index
+         *      Back (Left page when Sheet 1 flips): Entry 0 (First Note)
+         * - Sheet k (for k >= 2):
+         *      Front (Right page): Entry (2k - 3)
+         *      Back (Left page when Sheet k flips): Entry (2k - 2)
+         * 
+         * currentSheetIndex tracks how many paper sheets (1..N) have been flipped to the left:
+         * - isOpen === false: Book is closed (showing Front Cover).
+         * - isOpen === true, currentSheetIndex === 0: Left = Inside Cover (Ex Libris), Right = Table of Contents.
+         * - isOpen === true, currentSheetIndex === 1: Left = Entry 1, Right = Entry 2.
+         * - isOpen === true, currentSheetIndex === 2: Left = Entry 3, Right = Entry 4, etc.
+         */
+        let state = {
+            settings: {},
+            entries: [],
+            isOpen: false,
+            currentSheetIndex: 0,
+            selectedCategory: 'All',
+            searchQuery: '',
+            editingEntryId: null
+        };
+
+        // Subtle Web Audio API Parchment Page-Rustle Synthesizer
+        let audioCtx = null;
+        function playPageFlipSound() {
+            if (!state.settings.pageSound) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const duration = 0.24;
+                const bufferSize = audioCtx.sampleRate * duration;
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    const env = Math.sin((i / bufferSize) * Math.PI);
+                    data[i] = (Math.random() * 2 - 1) * env * 0.35;
+                }
+
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(950, audioCtx.currentTime);
+                filter.frequency.exponentialRampToValueAtTime(2200, audioCtx.currentTime + duration);
+                filter.Q.value = 1.4;
+
+                const gain = audioCtx.createGain();
+                gain.gain.setValueAtTime(0.01, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.22, audioCtx.currentTime + 0.05);
+                gain.gain.exponentialRampToValueAtTime(0.005, audioCtx.currentTime + duration);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+                noise.start();
+            } catch (e) {
+                // Ignore if browser blocks audio before user gesture
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            applySettingsToUI();
+            build3DSheets();
+            update3DBookState(false);
+            setupKeyboardAndSwipe();
+        });
+
+        function loadState() {
+            const embeddedData = JSON.parse(document.getElementById('baked-chronicles-data').textContent);
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    state.settings = { ...embeddedData.settings, ...(parsed.settings || {}) };
+                    state.entries = Array.isArray(parsed.entries) && parsed.entries.length > 0 ? parsed.entries : embeddedData.entries;
+                } else {
+                    state.settings = embeddedData.settings;
+                    state.entries = embeddedData.entries;
+                }
+            } catch (e) {
+                state.settings = embeddedData.settings;
+                state.entries = embeddedData.entries;
+            }
+        }
+
+        function persistState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    settings: state.settings,
+                    entries: state.entries
+                }));
+            } catch (e) {
+                showToast('Storage full — consider exporting a backup.');
+            }
+        }
+
+        function applySettingsToUI() {
+            document.body.setAttribute('data-theme', state.settings.theme || 'bronze');
+            document.body.setAttribute('data-paper', state.settings.paper || 'aged');
+            document.body.setAttribute('data-font', state.settings.font || 'serif');
+            document.title = state.settings.bookTitle || 'The Ravenclaw Chronicles';
+
+            document.getElementById('headerBookTitle').textContent = state.settings.bookTitle;
+            document.getElementById('headerSubtitle').textContent = state.settings.subtitle;
+            document.getElementById('coverTitleText').textContent = state.settings.bookTitle;
+            document.getElementById('coverSubtitleText').textContent = state.settings.subtitle;
+            document.getElementById('coverScribeText').textContent = state.settings.scribeName;
+            document.getElementById('exLibrisName').textContent = state.settings.scribeName;
+
+            const starEl = document.getElementById('starfield');
+            starEl.style.opacity = state.settings.showStars ? '0.75' : '0';
+
+            const bookEl = document.getElementById('book3D');
+            if (state.settings.deskAngle) {
+                bookEl.classList.add('desk-angle');
+                document.getElementById('cameraAngleLabel').textContent = 'Flat Reading View';
+            } else {
+                bookEl.classList.remove('desk-angle');
+                document.getElementById('cameraAngleLabel').textContent = '3D Desk Angle';
+            }
+        }
+
+        // =========================================================
+        // BUILD 3D DOUBLE-SIDED PAPER SHEETS FROM ENTRIES
+        // =========================================================
+        function build3DSheets() {
+            const container = document.getElementById('sheetsContainer');
+            container.innerHTML = '';
+
+            // Total paper sheets needed: 1 sheet for TOC front + ceil(entries.length / 2)
+            const totalPaperSheets = 1 + Math.ceil(state.entries.length / 2);
+
+            for (let s = 1; s <= totalPaperSheets; s++) {
+                const sheet = document.createElement('div');
+                sheet.className = 'sheet-3d';
+                sheet.id = `paper-sheet-${s}`;
+                sheet.dataset.sheetIndex = s;
+
+                // Front Face (Right-hand page when sheet s is unflipped)
+                const frontDiv = document.createElement('div');
+                frontDiv.className = 'sheet-face sheet-front parchment-face';
+                if (s === 1) {
+                    frontDiv.innerHTML = renderTableOfContentsHTML();
+                } else {
+                    const entryIdx = (s - 1) * 2 - 1; // s=2 -> entry 1, s=3 -> entry 3
+                    frontDiv.innerHTML = renderEntryPageHTML(entryIdx, 'front');
+                }
+
+                // Back Face (Left-hand page when sheet s is flipped)
+                const backDiv = document.createElement('div');
+                backDiv.className = 'sheet-face sheet-back parchment-face';
+                const backEntryIdx = (s - 1) * 2; // s=1 -> entry 0, s=2 -> entry 2
+                backDiv.innerHTML = renderEntryPageHTML(backEntryIdx, 'back');
+
+                sheet.appendChild(frontDiv);
+                sheet.appendChild(backDiv);
+                container.appendChild(sheet);
+            }
+
+            // Clamp currentSheetIndex
+            if (state.currentSheetIndex > totalPaperSheets) {
+                state.currentSheetIndex = totalPaperSheets;
+            }
+            update3DBookState(false);
+        }
+
+        function renderTableOfContentsHTML() {
+            const categories = ['All', 'Astronomy', 'Charms', 'Lore & Riddles', 'Arithmancy', 'Personal Notes'];
+            const catButtons = categories.map(cat => {
+                const active = state.selectedCategory === cat;
+                return `<button onclick="selectCategory('${cat}')" class="px-2 py-0.5 rounded text-[10px] font-cinzel border transition cursor-pointer ${
+                    active ? 'border-metal bg-amber-800/20 font-bold' : 'border-page opacity-75 hover:opacity-100'
+                }">${cat}</button>`;
+            }).join('');
+
+            const query = state.searchQuery.toLowerCase().trim();
+            const filtered = state.entries.map((e, idx) => ({ ...e, globalIdx: idx })).filter(entry => {
+                const matchesCat = state.selectedCategory === 'All' || entry.category === state.selectedCategory;
+                const matchesQuery = !query || entry.title.toLowerCase().includes(query) || entry.content.toLowerCase().includes(query);
+                return matchesCat && matchesQuery;
+            });
+
+            const listItems = filtered.length === 0
+                ? `<div class="text-center py-8 text-xs italic text-ink-muted">No scrolls match your inquiry.</div>`
+                : filtered.map(entry => {
+                    const isBookmarked = state.settings.bookmarkedEntryId === entry.id;
+                    return `
+                        <div onclick="jumpToEntry(${entry.globalIdx})" class="p-2.5 rounded-lg border border-page/70 hover:border-metal hover:bg-black/5 transition cursor-pointer flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-[9px] font-cinzel uppercase tracking-wider text-ink-muted">
+                                    Folio ${toRoman(entry.globalIdx + 1)} • ${escapeHTML(entry.category)} ${isBookmarked ? '• 🔖' : ''}
+                                </div>
+                                <div class="font-cinzel font-bold text-xs sm:text-sm truncate">
+                                    ${escapeHTML(entry.title)}
+                                </div>
+                            </div>
+                            <span class="text-xs font-cinzel text-ink-muted shrink-0">p.${entry.globalIdx + 1}</span>
+                        </div>
+                    `;
+                }).join('');
+
+            return `
+                <div class="relative z-10 flex flex-col h-full">
+                    <div class="border-b-2 border-page pb-2.5 mb-3 flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-[0.25em] font-cinzel text-ink-muted block">Index Librorum</span>
+                            <h3 class="font-cinzel text-xl font-bold">Table of Contents</h3>
+                        </div>
+                        <button onclick="createNewEntry()" class="px-2.5 py-1 rounded-lg text-[11px] font-cinzel font-bold border border-metal bg-amber-900/15 hover:bg-amber-900/25 transition cursor-pointer">
+                            + New Folio
+                        </button>
+                    </div>
+
+                    <div class="space-y-2 mb-3">
+                        <input type="text" value="${escapeHTML(state.searchQuery)}" oninput="handleSearchInput(this.value)" placeholder="Search scrolls & notes..." class="w-full px-3 py-1.5 rounded-lg bg-black/5 border border-page text-xs focus:outline-none focus:border-metal">
+                        <div class="flex flex-wrap gap-1">${catButtons}</div>
+                    </div>
+
+                    <div class="flex-1 overflow-y-auto parchment-scroll pr-1 space-y-1.5">
+                        ${listItems}
+                    </div>
+
+                    <div class="mt-2 pt-2 border-t border-page flex items-center justify-between text-[11px] font-cinzel text-ink-muted">
+                        <button onclick="closeBook()" class="hover:text-metal cursor-pointer">← Close Cover</button>
+                        <span>${state.entries.length} Folios</span>
+                        <button onclick="flipForward()" class="hover:text-metal font-bold cursor-pointer">Turn Page →</button>
+                    </div>
+                </div>
+                <div onclick="flipForward()" class="corner-curl corner-curl-right" title="Turn Page Forward"></div>
+            `;
+        }
+
+        function renderEntryPageHTML(entryIdx, side) {
+            const entry = state.entries[entryIdx];
+            const isLeftPage = (side === 'back');
+
+            if (!entry) {
+                return `
+                    <div class="relative z-10 flex flex-col h-full justify-between">
+                        <div class="text-right text-[10px] font-cinzel text-ink-muted">End of Archive</div>
+                        <div class="text-center my-auto px-4">
+                            <p class="font-garamond italic text-base text-ink-muted mb-4">“There is always room for one more discovery.”</p>
+                            <button onclick="createNewEntry()" class="px-4 py-2 rounded-lg text-xs font-cinzel font-bold border border-metal bg-amber-900/15 hover:bg-amber-900/25 transition cursor-pointer">
+                                + Inscribe New Folio Here
+                            </button>
+                        </div>
+                        <div class="pt-2 border-t border-page flex justify-between text-[11px] font-cinzel text-ink-muted">
+                            <button onclick="flipBackward()" class="hover:text-metal cursor-pointer">← Prev</button>
+                            <button onclick="jumpToIndex()" class="hover:text-metal cursor-pointer">Index</button>
+                        </div>
+                    </div>
+                    ${isLeftPage ? `<div onclick="flipBackward()" class="corner-curl corner-curl-left" title="Turn Page Back"></div>` : ''}
+                `;
+            }
+
+            const isEditingThis = (state.editingEntryId === entry.id);
+            const isBookmarked = (state.settings.bookmarkedEntryId === entry.id);
+
+            if (isEditingThis) {
+                return `
+                    <div class="relative z-10 flex flex-col h-full">
+                        <div class="flex items-center justify-between border-b border-page pb-2 mb-2">
+                            <span class="text-[10px] font-cinzel uppercase tracking-wider text-ink-muted">Inscribing Folio ${toRoman(entryIdx + 1)}</span>
+                            <div class="flex gap-1">
+                                <button type="button" onclick="execFmt('bold')" class="px-2 py-0.5 rounded border border-page text-xs font-bold hover:bg-black/10 cursor-pointer">B</button>
+                                <button type="button" onclick="execFmt('italic')" class="px-2 py-0.5 rounded border border-page text-xs italic hover:bg-black/10 cursor-pointer">I</button>
+                                <button type="button" onclick="insertStarDivider()" class="px-2 py-0.5 rounded border border-page text-[10px] font-cinzel hover:bg-black/10 cursor-pointer">✦</button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 mb-2">
+                            <input type="text" id="editor-title-${entry.id}" value="${escapeHTML(entry.title)}" placeholder="Folio Title" class="w-full px-2.5 py-1 rounded bg-black/5 border border-page font-cinzel font-bold text-sm focus:outline-none focus:border-metal">
+                            <div class="grid grid-cols-2 gap-1.5">
+                                <select id="editor-cat-${entry.id}" class="px-2 py-1 rounded bg-black/5 border border-page text-xs focus:outline-none">
+                                    ${['Astronomy', 'Charms', 'Lore & Riddles', 'Arithmancy', 'Personal Notes'].map(c => 
+                                        `<option value="${c}" ${entry.category === c ? 'selected' : ''}>${c}</option>`
+                                    ).join('')}
+                                </select>
+                                <input type="text" id="editor-date-${entry.id}" value="${escapeHTML(entry.date)}" placeholder="Date / Era" class="px-2 py-1 rounded bg-black/5 border border-page text-xs italic focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div id="editor-body-${entry.id}" contenteditable="true" data-placeholder="Write your chronicle entry..." class="chronicle-body-font flex-1 overflow-y-auto parchment-scroll p-2.5 rounded-lg bg-black/5 border border-page focus:outline-none focus:border-metal text-sm">${entry.content}</div>
+
+                        <div class="mt-2 pt-2 border-t border-page flex justify-end gap-2">
+                            <button onclick="cancelEditingEntry()" class="px-3 py-1 rounded text-xs font-cinzel border border-page hover:bg-black/5 cursor-pointer">Cancel</button>
+                            <button onclick="saveEditingEntry('${entry.id}')" class="px-3.5 py-1 rounded text-xs font-cinzel font-bold bg-amber-800 text-amber-50 hover:bg-amber-700 cursor-pointer">Seal Ink</button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="relative z-10 flex flex-col h-full">
+                    <!-- Top Page Metadata -->
+                    <div class="flex items-center justify-between gap-1 pb-2 mb-3 border-b border-page">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-cinzel font-semibold border border-metal/60 bg-amber-900/10 shrink-0">
+                                ${escapeHTML(entry.category)}
+                            </span>
+                            <span class="text-[11px] font-garamond italic text-ink-muted truncate">${escapeHTML(entry.date)}</span>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button onclick="setBookmark('${entry.id}')" class="p-1 rounded hover:bg-black/10 text-xs cursor-pointer" title="${isBookmarked ? 'Bookmarked with Silk Ribbon' : 'Place Ribbon Bookmark Here'}">
+                                ${isBookmarked ? '🔖' : '📑'}
+                            </button>
+                            <button onclick="startEditingEntry('${entry.id}')" class="px-2 py-0.5 rounded text-[11px] font-cinzel border border-metal/60 hover:bg-amber-900/15 transition cursor-pointer">
+                                Edit
+                            </button>
+                            <button onclick="promptDeleteEntry('${entry.id}')" class="p-1 rounded text-red-800 hover:bg-red-900/15 text-xs cursor-pointer" title="Remove Folio">
+                                ✕
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Entry Content -->
+                    <div class="flex-1 overflow-y-auto parchment-scroll pr-1.5">
+                        <h3 class="font-cinzel text-lg sm:text-xl font-bold leading-snug mb-3">
+                            ${escapeHTML(entry.title)}
+                        </h3>
+                        <div class="chronicle-body-font space-y-3">
+                            ${entry.content || '<span class="italic opacity-60">This parchment awaits your quill...</span>'}
+                        </div>
+                    </div>
+
+                    <!-- Bottom Page Number & Navigation -->
+                    <div class="mt-2 pt-2 border-t border-page flex items-center justify-between text-[11px] font-cinzel text-ink-muted">
+                        ${isLeftPage 
+                            ? `<button onclick="flipBackward()" class="hover:text-metal cursor-pointer">← Prev</button>` 
+                            : `<button onclick="jumpToIndex()" class="hover:text-metal cursor-pointer">Index</button>`
+                        }
+                        <span class="tracking-widest">Folio ${toRoman(entryIdx + 1)}</span>
+                        ${!isLeftPage 
+                            ? `<button onclick="flipForward()" class="hover:text-metal cursor-pointer">Next →</button>` 
+                            : `<button onclick="jumpToIndex()" class="hover:text-metal cursor-pointer">Index</button>`
+                        }
+                    </div>
+                </div>
+                ${isLeftPage 
+                    ? `<div onclick="flipBackward()" class="corner-curl corner-curl-left" title="Turn Page Back"></div>` 
+                    : `<div onclick="flipForward()" class="corner-curl corner-curl-right" title="Turn Page Forward"></div>`
+                }
+            `;
+        }
+
+        // =========================================================
+        // 3D FLIPPING & Z-INDEX STACKING ENGINE
+        // =========================================================
+        function update3DBookState(playSound = true) {
+            const bookEl = document.getElementById('book3D');
+            const coverEl = document.getElementById('coverSheet');
+            const sheets = Array.from(document.querySelectorAll('.sheet-3d[data-sheet-index]'));
+            const totalSheets = sheets.length;
+
+            if (playSound) playPageFlipSound();
+
+            // 1. Update Open / Closed Cover State
+            if (state.isOpen) {
+                bookEl.classList.add('is-open');
+                coverEl.classList.add('flipped');
+                coverEl.style.zIndex = 1;
+                document.getElementById('openCloseLabel').textContent = 'Close Tome';
+            } else {
+                bookEl.classList.remove('is-open');
+                coverEl.classList.remove('flipped');
+                coverEl.style.zIndex = 200;
+                document.getElementById('openCloseLabel').textContent = 'Open Tome';
+            }
+
+            // 2. Update Each Paper Sheet's 3D Rotation & Dynamic Z-Index Stack
+            sheets.forEach((sheet) => {
+                const idx = parseInt(sheet.dataset.sheetIndex, 10);
+                if (idx <= state.currentSheetIndex) {
+                    sheet.classList.add('flipped');
+                    // Flipped sheets stack on the left: higher index sits closer to viewer
+                    sheet.style.zIndex = 10 + idx;
+                } else {
+                    sheet.classList.remove('flipped');
+                    // Unflipped sheets stack on the right: lower index sits closer to viewer
+                    sheet.style.zIndex = 100 - idx;
+                }
+            });
+
+            // 3. Update Footer Status & Buttons
+            const statusEl = document.getElementById('spreadStatusText');
+            const prevBtn = document.getElementById('navPrevBtn');
+            const nextBtn = document.getElementById('navNextBtn');
+
+            if (!state.isOpen) {
+                statusEl.textContent = 'Hardcover Closed';
+                prevBtn.disabled = true;
+                nextBtn.disabled = false;
+            } else {
+                prevBtn.disabled = false;
+                nextBtn.disabled = state.currentSheetIndex >= totalSheets;
+                if (state.currentSheetIndex === 0) {
+                    statusEl.textContent = 'Ex Libris & Table of Contents';
+                } else {
+                    const leftFolio = (state.currentSheetIndex - 1) * 2 + 1;
+                    const rightFolio = leftFolio + 1;
+                    statusEl.textContent = rightFolio <= state.entries.length
+                        ? `Folios ${toRoman(leftFolio)} – ${toRoman(rightFolio)}`
+                        : `Folio ${toRoman(leftFolio)}`;
+                }
+            }
+        }
+
+        function openBook() {
+            if (!state.isOpen) {
+                state.isOpen = true;
+                update3DBookState(true);
+            }
+        }
+
+        function closeBook() {
+            if (state.editingEntryId) cancelEditingEntry();
+            // Flip all paper sheets back first if needed, then close cover
+            state.currentSheetIndex = 0;
+            state.isOpen = false;
+            update3DBookState(true);
+        }
+
+        function toggleBookCover() {
+            if (state.isOpen) closeBook();
+            else openBook();
+        }
+
+        function flipForward() {
+            if (state.editingEntryId) {
+                showToast('Seal or cancel your current edit before turning the page.');
+                return;
+            }
+            if (!state.isOpen) {
+                openBook();
+                return;
+            }
+            const totalSheets = document.querySelectorAll('.sheet-3d[data-sheet-index]').length;
+            if (state.currentSheetIndex < totalSheets) {
+                state.currentSheetIndex++;
+                update3DBookState(true);
+            }
+        }
+
+        function flipBackward() {
+            if (state.editingEntryId) {
+                showToast('Seal or cancel your current edit before turning the page.');
+                return;
+            }
+            if (!state.isOpen) return;
+            if (state.currentSheetIndex > 0) {
+                state.currentSheetIndex--;
+                update3DBookState(true);
+            } else {
+                closeBook();
+            }
+        }
+
+        function jumpToIndex() {
+            if (state.editingEntryId) cancelEditingEntry();
+            state.isOpen = true;
+            state.currentSheetIndex = 0;
+            update3DBookState(true);
+        }
+
+        // Sequential Page-Flip Animation to Target Entry
+        function jumpToEntry(entryIdx) {
+            if (entryIdx < 0 || entryIdx >= state.entries.length) return;
+            // Entry 0 is on back of sheet 1 -> targetSheet = 1
+            // Entry 1 is on front of sheet 2 -> targetSheet = 1
+            // Entry 2 is on back of sheet 2 -> targetSheet = 2
+            const targetSheet = Math.floor(entryIdx / 2) + 1;
+
+            if (!state.isOpen) {
+                state.isOpen = true;
+                update3DBookState(true);
+            }
+
+            const step = () => {
+                if (state.currentSheetIndex < targetSheet) {
+                    state.currentSheetIndex++;
+                    update3DBookState(true);
+                    setTimeout(step, 170);
+                } else if (state.currentSheetIndex > targetSheet) {
+                    state.currentSheetIndex--;
+                    update3DBookState(true);
+                    setTimeout(step, 170);
+                }
+            };
+            setTimeout(step, 120);
+        }
+
+        function toggleCameraAngle() {
+            state.settings.deskAngle = !state.settings.deskAngle;
+            applySettingsToUI();
+            persistState();
+        }
+
+        // =========================================================
+        // RIBBON BOOKMARK, SEARCH, EDITING & CRUD
+        // =========================================================
+        function setBookmark(entryId) {
+            state.settings.bookmarkedEntryId = entryId;
+            persistState();
+            build3DSheets();
+            showToast('Silk ribbon placed at this folio.');
+        }
+
+        function toggleBookmarkCurrent() {
+            if (!state.isOpen || state.currentSheetIndex === 0) {
+                jumpToBookmark();
+                return;
+            }
+            const leftIdx = (state.currentSheetIndex - 1) * 2;
+            const targetEntry = state.entries[leftIdx] || state.entries[leftIdx - 1];
+            if (targetEntry) setBookmark(targetEntry.id);
+        }
+
+        function jumpToBookmark() {
+            const idx = state.entries.findIndex(e => e.id === state.settings.bookmarkedEntryId);
+            if (idx !== -1) {
+                jumpToEntry(idx);
+                showToast('Opened to your ribbon bookmark.');
+            } else {
+                openBook();
+            }
+        }
+
+        function handleSearchInput(val) {
+            state.searchQuery = val;
+            build3DSheets();
+            // Keep focus on search input
+            const input = document.querySelector('#paper-sheet-1 input[type="text"]');
+            if (input) {
+                input.focus();
+                input.setSelectionRange(val.length, val.length);
+            }
+        }
+
+        function selectCategory(cat) {
+            state.selectedCategory = cat;
+            build3DSheets();
+        }
+
+        function createNewEntry() {
+            if (state.editingEntryId) {
+                showToast('Please finish editing your current folio first.');
+                return;
+            }
+            const today = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+            const newEntry = {
+                id: 'folio-' + Date.now(),
+                title: 'New Chronicle Inquiry',
+                category: state.selectedCategory !== 'All' ? state.selectedCategory : 'Personal Notes',
+                date: today,
+                content: ''
+            };
+
+            state.entries.push(newEntry);
+            state.editingEntryId = newEntry.id;
+            persistState();
+            build3DSheets();
+            jumpToEntry(state.entries.length - 1);
+        }
+
+        function startEditingEntry(id) {
+            state.editingEntryId = id;
+            build3DSheets();
+        }
+
+        function cancelEditingEntry() {
+            state.editingEntryId = null;
+            build3DSheets();
+        }
+
+        function saveEditingEntry(id) {
+            const entry = state.entries.find(e => e.id === id);
+            if (!entry) return;
+
+            const titleEl = document.getElementById(`editor-title-${id}`);
+            const catEl = document.getElementById(`editor-cat-${id}`);
+            const dateEl = document.getElementById(`editor-date-${id}`);
+            const bodyEl = document.getElementById(`editor-body-${id}`);
+
+            entry.title = (titleEl?.value.trim()) || 'Untitled Folio';
+            entry.category = catEl?.value || 'Personal Notes';
+            entry.date = (dateEl?.value.trim()) || 'Undated';
+            entry.content = bodyEl?.innerHTML.trim() || '';
+
+            state.editingEntryId = null;
+            persistState();
+            build3DSheets();
+            showToast('Folio sealed into the tome.');
+        }
+
+        function promptDeleteEntry(id) {
+            if (state.entries.length <= 1) {
+                showToast('A chronicle must retain at least one folio.');
+                return;
+            }
+            const entry = state.entries.find(e => e.id === id);
+            if (!entry) return;
+
+            document.getElementById('confirmTitle').textContent = 'Dissolve Folio?';
+            document.getElementById('confirmMessage').textContent = `Remove "${entry.title}" permanently from your chronicles?`;
+            document.getElementById('confirmActionBtn').onclick = () => {
+                state.entries = state.entries.filter(e => e.id !== id);
+                if (state.editingEntryId === id) state.editingEntryId = null;
+                persistState();
+                build3DSheets();
+                closeConfirmModal();
+                showToast('Folio dissolved.');
+            };
+            openModal('confirmModal');
+        }
+
+        function execFmt(cmd) {
+            document.execCommand(cmd, false, null);
+        }
+
+        function insertStarDivider() {
+            document.execCommand('insertHTML', false, '<br><div style="text-align:center; opacity:0.75; margin: 6px 0;">✦ ─── ✦ ─── ✦</div><br>');
+        }
+
+        // Keyboard Arrow Keys & Touch Swipe Navigation
+        function setupKeyboardAndSwipe() {
+            window.addEventListener('keydown', (e) => {
+                if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable) return;
+                if (e.key === 'ArrowRight') flipForward();
+                if (e.key === 'ArrowLeft') flipBackward();
+            });
+
+            let touchStartX = 0;
+            const stage = document.querySelector('.book-stage');
+            stage.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+            stage.addEventListener('touchend', (e) => {
+                const dx = e.changedTouches[0].screenX - touchStartX;
+                if (Math.abs(dx) > 55) {
+                    if (dx < 0) flipForward();
+                    else flipBackward();
+                }
+            }, { passive: true });
+        }
+
+        // =========================================================
+        // ENCHANTMENTS MODAL & GITHUB EXPORT
+        // =========================================================
+        function openCustomizeModal() {
+            document.getElementById('cfgBookTitle').value = state.settings.bookTitle;
+            document.getElementById('cfgSubtitle').value = state.settings.subtitle;
+            document.getElementById('cfgScribeName').value = state.settings.scribeName;
+            document.getElementById('cfgShowStars').checked = state.settings.showStars;
+            document.getElementById('cfgPageSound').checked = state.settings.pageSound;
+            highlightActiveButtons();
+            openModal('customizeModal');
+        }
+
+        function closeCustomizeModal() { closeModal('customizeModal'); }
+
+        function setTheme(theme) {
+            state.settings.theme = theme;
+            applySettingsToUI();
+            highlightActiveButtons();
+        }
+
+        function setPaper(paper) {
+            state.settings.paper = paper;
+            applySettingsToUI();
+            highlightActiveButtons();
+        }
+
+        function setFont(font) {
+            state.settings.font = font;
+            applySettingsToUI();
+            highlightActiveButtons();
+        }
+
+        function toggleStars(checked) {
+            state.settings.showStars = checked;
+            applySettingsToUI();
+        }
+
+        function highlightActiveButtons() {
+            ['theme', 'paper', 'font'].forEach(group => {
+                document.querySelectorAll(`.${group}-btn`).forEach(b => b.classList.remove('border-amber-500', 'ring-1', 'ring-amber-500'));
+                const active = document.getElementById(`${group}Btn-${state.settings[group]}`);
+                if (active) active.classList.add('border-amber-500', 'ring-1', 'ring-amber-500');
+            });
+        }
+
+        function saveCustomizations() {
+            state.settings.bookTitle = document.getElementById('cfgBookTitle').value.trim() || 'The Ravenclaw Chronicles';
+            state.settings.subtitle = document.getElementById('cfgSubtitle').value.trim();
+            state.settings.scribeName = document.getElementById('cfgScribeName').value.trim() || 'Scribe';
+            state.settings.pageSound = document.getElementById('cfgPageSound').checked;
+            applySettingsToUI();
+            persistState();
+            closeCustomizeModal();
+            showToast('Enchantments sealed onto the tome.');
+        }
+
+        function openArchiveModal() { openModal('archiveModal'); }
+        function closeArchiveModal() { closeModal('archiveModal'); }
+
+        function exportStandaloneHTML() {
+            if (state.editingEntryId) {
+                saveEditingEntry(state.editingEntryId);
+            }
+            const clone = document.documentElement.cloneNode(true);
+            ['customizeModal', 'archiveModal', 'confirmModal'].forEach(id => {
+                const el = clone.querySelector(`#${id}`);
+                if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
+            });
+            const sheetsDiv = clone.querySelector('#sheetsContainer');
+            if (sheetsDiv) sheetsDiv.innerHTML = '';
+
+            const dataScript = clone.querySelector('#baked-chronicles-data');
+            if (dataScript) {
+                dataScript.textContent = JSON.stringify({
+                    settings: state.settings,
+                    entries: state.entries
+                }, null, 4);
+            }
+
+            const htmlOutput = '<!DOCTYPE html>\n' + clone.outerHTML;
+            triggerDownload(htmlOutput, 'index.html', 'text/html');
+            showToast('Downloaded GitHub-ready 3D index.html!');
+        }
+
+        function exportJSON() {
+            const payload = JSON.stringify({ settings: state.settings, entries: state.entries }, null, 2);
+            triggerDownload(payload, 'ravenclaw-3d-chronicles.json', 'application/json');
+            showToast('Chronicles exported to JSON.');
+        }
+
+        function importJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (imported.entries && Array.isArray(imported.entries)) {
+                        state.entries = imported.entries;
+                        if (imported.settings) state.settings = { ...state.settings, ...imported.settings };
+                        state.editingEntryId = null;
+                        state.currentSheetIndex = 0;
+                        persistState();
+                        applySettingsToUI();
+                        build3DSheets();
+                        closeArchiveModal();
+                        showToast('Chronicles restored from scroll.');
+                    } else {
+                        showToast('Invalid chronicle JSON format.');
+                    }
+                } catch (err) {
+                    showToast('Could not decipher uploaded file.');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function resetToDefaults() {
+            localStorage.removeItem(STORAGE_KEY);
+            loadState();
+            state.editingEntryId = null;
+            state.currentSheetIndex = 0;
+            state.isOpen = false;
+            applySettingsToUI();
+            build3DSheets();
+            closeArchiveModal();
+            showToast('Restored original Ravenclaw Tower folios.');
+        }
+
+        function triggerDownload(content, filename, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function openModal(id) {
+            const m = document.getElementById(id);
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function closeModal(id) {
+            const m = document.getElementById(id);
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+        function closeConfirmModal() { closeModal('confirmModal'); }
+
+        let toastTimer;
+        function showToast(msg) {
+            const banner = document.getElementById('toastBanner');
+            document.getElementById('toastText').textContent = msg;
+            banner.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                banner.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        function toRoman(num) {
+            const map = [
+                [1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],
+                [100,'C'],[90,'XC'],[50,'L'],[40,'XL'],
+                [10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']
+            ];
+            let res = '';
+            for (const [val, sym] of map) {
+                while (num >= val) { res += sym; num -= val; }
+            }
+            return res || 'I';
+        }
+
+        function escapeHTML(str) {
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+    </script>
+</body>
+</html>
